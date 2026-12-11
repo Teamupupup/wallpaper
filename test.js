@@ -15,6 +15,21 @@ test('main', async t => {
 });
 
 if (process.platform === 'darwin') {
+	test('setting the same wallpaper twice', async t => {
+		const originalImagePath = await getWallpaper();
+
+		try {
+			await setWallpaper('fixture.jpg');
+			await setWallpaper('fixture.jpg');
+
+			t.is(await getWallpaper(), path.resolve('fixture.jpg'));
+		} finally {
+			if (originalImagePath) {
+				await setWallpaper(originalImagePath);
+			}
+		}
+	});
+
 	test('screens()', async t => {
 		const screens_ = await screens();
 		console.log('Screens:', screens_);
